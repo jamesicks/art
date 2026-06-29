@@ -1,0 +1,335 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Arti</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@200;400&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0c0809; /* Premium deep romantic dark base */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+        }
+
+        /* Fullscreen Premium Rose Background Layer */
+        .bg-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1200');
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transform: scale(1.1);
+            transition: opacity 2s cubic-bezier(0.25, 1, 0.5, 1), transform 3.5s cubic-bezier(0.25, 1, 0.5, 1);
+            z-index: 1;
+        }
+
+        /* Cinematic Dark Overlay for the Rose background */
+        .bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(12, 8, 9, 0.4), rgba(12, 8, 9, 0.8));
+            opacity: 0;
+            transition: opacity 2s ease;
+            z-index: 2;
+        }
+
+        /* Screen 1: The Initial Minimalist Prompt */
+        #screen-trigger {
+            z-index: 10;
+            text-align: center;
+            cursor: pointer;
+            transition: opacity 1s ease;
+        }
+
+        .heart-btn {
+            font-size: 2.2rem;
+            color: #d1495b;
+            animation: pulse 2.5s infinite;
+            filter: drop-shadow(0 0 15px rgba(209, 73, 91, 0.6));
+        }
+
+        .trigger-text {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-top: 20px;
+            color: #8e8586;
+            font-weight: 200;
+        }
+
+        /* Screen 2: Soft & Romantic Text Container */
+        #screen-text {
+            display: none;
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 1.8s ease, transform 1.8s ease;
+            transform: translateY(15px);
+            cursor: pointer;
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        .hbd-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.2rem;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 400;
+            margin-bottom: -10px; /* Seamless flow into her name */
+            text-shadow: 0 2px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .name-calligraphy {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5.8rem;
+            color: #ffffff;
+            font-weight: 400;
+            text-shadow: 0 0 40px rgba(255,255,255,0.3), 0 4px 20px rgba(0,0,0,0.7);
+        }
+
+        .tap-prompt {
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            margin-top: 30px;
+            font-weight: 400;
+        }
+
+        /* Screen 3: Custom Moody Pinterest Background */
+        #screen-photo {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 20;
+            opacity: 0;
+            /* FIXED: Updated with your working direct image link */
+            background-image: url('https://i.pinimg.com/1200x/9a/ec/15/9aec1547a3c4d560bbb76e817a431984.jpg');
+            background-size: cover;
+            background-position: center;
+            transition: opacity 1.5s ease;
+            cursor: pointer;
+        }
+
+        /* Premium dark overlay specifically to soften the new background image */
+        .photo-ambient-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(12, 8, 9, 0.3) 0%, rgba(12, 8, 9, 0.75) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center; 
+            padding: 0 20px;
+        }
+
+        .final-message {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #ffffff;
+            text-align: center;
+            width: 90%;
+            text-shadow: 0 3px 25px rgba(0, 0, 0, 0.9);
+            transform: translateY(20px);
+            transition: transform 2.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Screen 4: Animated Teddy Birthday Slide */
+        #screen-teddy {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 30;
+            opacity: 0;
+            background: radial-gradient(circle, #201315 0%, #0c0809 100%);
+            transition: opacity 1.5s ease;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .teddy-container {
+            width: 220px;
+            height: 220px;
+            margin-bottom: 25px;
+            animation: float 4s ease-in-out infinite;
+            filter: drop-shadow(0 10px 25px rgba(209, 73, 91, 0.3));
+        }
+
+        .teddy-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: #ffffff;
+            text-shadow: 0 0 20px rgba(209, 73, 91, 0.6);
+            text-align: center;
+            transform: translateY(20px);
+            transition: transform 1.5s ease;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.12); opacity: 1; filter: drop-shadow(0 0 20px rgba(209, 73, 91, 0.8)); }
+        }
+
+        /* Smooth Floating Effect Animation */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bg-image" class="bg-layer"></div>
+    <div id="bg-overlay" class="bg-overlay"></div>
+
+    <div id="screen-trigger" onclick="revealRoses()">
+        <div class="heart-btn">🌹</div>
+        <div class="trigger-text">Tap to begin</div>
+    </div>
+
+    <div id="screen-text" onclick="revealPhoto()">
+        <div class="hbd-title">Miss</div>
+        <div class="name-calligraphy">Arti</div>
+        <div class="tap-prompt">— Arti Mahato —</div>
+    </div>
+
+    <div id="screen-photo" onclick="revealTeddy()">
+        <div class="photo-ambient-overlay">
+            <div id="final-msg" class="final-message">Happiness always blesss you... ✨</div>
+        </div>
+    </div>
+
+    <div id="screen-teddy">
+        <div class="teddy-container">
+            <svg viewBox="0 0 200 200" width="100%" height="100%">
+                <circle cx="55" cy="55" r="25" fill="#a06a50" />
+                <circle cx="55" cy="55" r="14" fill="#ffb6c1" />
+                <circle cx="145" cy="55" r="25" fill="#a06a50" />
+                <circle cx="145" cy="55" r="14" fill="#ffb6c1" />
+                
+                <circle cx="60" cy="155" r="18" fill="#a06a50" />
+                <circle cx="140" cy="155" r="18" fill="#a06a50" />
+                
+                <circle cx="100" cy="125" r="45" fill="#b37b5d" />
+                
+                <circle cx="100" cy="85" r="40" fill="#b37b5d" />
+                
+                <ellipse cx="100" cy="95" rx="16" ry="12" fill="#f5dec2" />
+                <polygon points="94,92 106,92 100,98" fill="#3a2214" />
+                
+                <circle cx="85" cy="80" r="5" fill="#3a2214" />
+                <circle cx="115" cy="80" r="5" fill="#3a2214" />
+                <circle cx="83" cy="78" r="1.5" fill="#ffffff" />
+                <circle cx="113" cy="78" r="1.5" fill="#ffffff" />
+                
+                <circle cx="73" cy="90" r="5" fill="#ffb6c1" opacity="0.6" />
+                <circle cx="127" cy="90" r="5" fill="#ffb6c1" opacity="0.6" />
+                
+                <circle cx="70" cy="125" r="12" fill="#a06a50" />
+                <circle cx="130" cy="125" r="12" fill="#a06a50" />
+                
+                <path d="M 100,112 C 100,112 85,95 75,105 C 65,115 100,140 100,140 C 100,140 135,115 125,105 C 115,95 100,112 100,112 Z" fill="#d1495b" />
+            </svg>
+        </div>
+        <div id="teddy-msg" class="teddy-text">Happy Birthday to You!</div>
+    </div>
+
+    <script>
+        function revealRoses() {
+            document.getElementById('screen-trigger').style.opacity = '0';
+            
+            setTimeout(() => {
+                document.getElementById('screen-trigger').style.display = 'none';
+                
+                const bg = document.getElementById('bg-image');
+                const overlay = document.getElementById('bg-overlay');
+                bg.style.opacity = '1';
+                bg.style.transform = 'scale(1.0)';
+                overlay.style.opacity = '1';
+                
+                const textScreen = document.getElementById('screen-text');
+                textScreen.style.display = 'block';
+                
+                setTimeout(() => {
+                    textScreen.style.opacity = '1';
+                    textScreen.style.transform = 'translateY(0)';
+                }, 100);
+                
+            }, 1000);
+        }
+
+        function revealPhoto() {
+            document.getElementById('screen-text').style.opacity = '0';
+            
+            setTimeout(() => {
+                document.getElementById('screen-text').style.display = 'none';
+                
+                const photoScreen = document.getElementById('screen-photo');
+                const finalMsg = document.getElementById('final-msg');
+                photoScreen.style.display = 'block';
+                
+                setTimeout(() => {
+                    photoScreen.style.opacity = '1';
+                    finalMsg.style.transform = 'translateY(0)';
+                }, 100);
+                
+            }, 500);
+        }
+
+        function revealTeddy() {
+            const photoScreen = document.getElementById('screen-photo');
+            photoScreen.style.opacity = '0';
+            
+            setTimeout(() => {
+                photoScreen.style.display = 'none';
+                
+                const teddyScreen = document.getElementById('screen-teddy');
+                const teddyMsg = document.getElementById('teddy-msg');
+                teddyScreen.style.display = 'flex';
+                
+                setTimeout(() => {
+                    teddyScreen.style.opacity = '1';
+                    teddyMsg.style.transform = 'translateY(0)';
+                }, 100);
+                
+            }, 500);
+        }
+    </script>
+</body>
+</html>
+
